@@ -275,7 +275,7 @@ st.caption(
 from pathlib import Path
 
 if pd.notna(card["recurs_pregunta"]):
-    st.write(repr(card["recurs_pregunta"]))
+    st.write(repr(card))
     image_path = Path(
         "Recursos"
     ) / str(card["recurs_pregunta"])
