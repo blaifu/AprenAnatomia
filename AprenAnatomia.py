@@ -102,7 +102,17 @@ for key, value in defaults.items():
 # TÍTOL
 # --------------------------------------------------
 
-st.title("🦴 AprenAnatomia")
+# st.title("🦴 AprenAnatomia")
+col1, col2 = st.columns([1,5])
+
+with col1:
+    st.image(
+        "Recursos/logo_inefc.png",
+        width=120
+    )
+
+with col2:
+    st.title("AprenAnatomia")
 
 # --------------------------------------------------
 # INICI
@@ -355,12 +365,13 @@ if st.session_state.show_answer:
             "Recursos"
         ) / str(card["recurs_resposta"])
     
-        if image_path.exists():
-    
+        col1, col2, col3 = st.columns([1,2,1])
+
+        with col2:        
             st.image(
                 str(image_path),
                 use_container_width=True
-            )
+        )
 
     hints_used = (
         int(st.session_state.show_pista1)
