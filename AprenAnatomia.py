@@ -282,9 +282,12 @@ if pd.notna(card["recurs_pregunta"]):
     
     if image_path.exists():
 
-        st.image(
-            str(image_path),
-            use_container_width=True
+        col1, col2, col3 = st.columns([1,2,1])
+
+        with col2:        
+            st.image(
+                str(image_path),
+                use_container_width=True
         )
 
     else:
