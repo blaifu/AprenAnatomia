@@ -20,7 +20,7 @@ st.set_page_config(
 
 @st.cache_data
 def load_data():
-    df = pd.read_excel('./BBDD_AprenAnatomia.xlsx')
+    df = pd.read_excel('BBDD_AprenAnatomia.xlsx')
 
     df = df[df["estat"] == "Validat"]
 
