@@ -277,16 +277,26 @@ st.caption(
     f"{card['dificultat']}"
 )
 
+from pathlib import Path
+
 if pd.notna(card["recurs_pregunta"]):
 
-    img_url = drive_to_direct(
-        card["recurs_pregunta"]
-    )
+    image_path = Path(
+        "Recursos"
+    ) / str(card["recurs_pregunta"])
 
-    st.image(
-        img_url,
-        use_container_width=True
-    )
+    if image_path.exists():
+
+        st.image(
+            str(image_path),
+            use_container_width=True
+        )
+
+    else:
+
+        st.warning(
+            f"No s'ha trobat: {image_path}"
+        )
 
 st.markdown("### Pregunta")
 
@@ -343,12 +353,16 @@ if st.session_state.show_answer:
 
     if pd.notna(card["recurs_resposta"]):
 
-        st.image(
-            drive_to_direct(
-                card["recurs_resposta"]
-            ),
-            use_container_width=True
-        )
+        image_path = Path(
+            "Recursos"
+        ) / str(card["recurs_resposta"])
+    
+        if image_path.exists():
+    
+            st.image(
+                str(image_path),
+                use_container_width=True
+            )
 
     hints_used = (
         int(st.session_state.show_pista1)
