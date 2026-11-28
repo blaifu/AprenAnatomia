@@ -13,11 +13,6 @@ st.set_page_config(
 # CONFIG
 # --------------------------------------------------
 
-CSV_URL = (
-    "https://docs.google.com/spreadsheets/d/"
-    "1aknX9_zfiASTtnHIXBRduk-UBcA-yhj6fHSp9OrP5BY/"
-    "export?format=csv"
-)
 
 # --------------------------------------------------
 # FUNCIONS
@@ -25,7 +20,7 @@ CSV_URL = (
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv(CSV_URL)
+    df = pd.read_excel('./BBDD_AprenAnatomia.xlsx')
 
     df = df[df["estat"] == "Validat"]
 
