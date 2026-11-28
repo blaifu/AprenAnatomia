@@ -103,12 +103,12 @@ for key, value in defaults.items():
 # --------------------------------------------------
 
 # st.title("🦴 AprenAnatomia")
-col1, col2 = st.columns([4,3])
+col1, col2 = st.columns([1,5])
 
 with col1:
     st.image(
         "Recursos/logo_inefc.png",
-        width=120
+        width=500
     )
 
 with col2:
