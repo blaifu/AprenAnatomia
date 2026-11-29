@@ -296,27 +296,37 @@ if pd.notna(card["recurs_pregunta"]):
     ) / str(card["recurs_pregunta"])
     
     if image_path.exists():
+        if card["tipus_pregunta"] == "localitzar":
+            if image_path.exists():
+                col1, col2, col3 = st.columns([1,2,1])
+            
+                with col2:
+                    st.image(
+                        str(image_path),
+                        use_container_width=True
+                    )
+        else:
 
-        image_to_show = Image.open(image_path)
-    
-        if (
-            card["tipus_pregunta"]
-            == "identificar_estructura"
-        ):
-    
-            image_to_show = image_with_marker(
-                image_path,
-                card["x"],
-                card["y"]
-            )
-    
-        col1, col2, col3 = st.columns([1,2,1])
-    
-        with col2:
-            st.image(
-                image_to_show,
-                use_container_width=True
-            )
+            image_to_show = Image.open(image_path)
+        
+            if (
+                card["tipus_pregunta"]
+                == "identificar_estructura"
+            ):
+        
+                image_to_show = image_with_marker(
+                    image_path,
+                    card["x"],
+                    card["y"]
+                )
+        
+            col1, col2, col3 = st.columns([1,2,1])
+        
+            with col2:
+                st.image(
+                    image_to_show,
+                    use_container_width=True
+                )
 
     else:
 
