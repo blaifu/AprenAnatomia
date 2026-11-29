@@ -22,31 +22,9 @@ st.set_page_config(
 def load_data():
     df = pd.read_excel('BBDD_AprenAnatomia.xlsx')
 
-    df = df[df["estat"] == "Validat"]
+    # df = df[df["estat"] == "Validat"]
 
     return df
-
-
-def drive_to_direct(url):
-
-    if pd.isna(url):
-        return None
-
-    if not str(url).strip():
-        return None
-
-    pattern = r"/d/([a-zA-Z0-9_-]+)"
-
-    match = re.search(pattern, url)
-
-    if match:
-        file_id = match.group(1)
-
-        return (
-            f"https://drive.google.com/uc?export=view&id={file_id}"
-        )
-
-    return url
 
 
 def calculate_points(hints_used):
