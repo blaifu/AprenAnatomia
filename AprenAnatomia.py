@@ -2,6 +2,8 @@ import streamlit as st
 import pandas as pd
 import random
 import re
+from PIL import Image, ImageDraw
+from pathlib import Path
 
 st.set_page_config(
     page_title="AprenAnatomia",
@@ -51,6 +53,32 @@ def get_random_card(df):
 
     return remaining.sample(1).iloc[0]
 
+def image_with_marker(image_path, x, y,
+                     radius=25,
+                     color="red",
+                     width=5):
+
+    img = Image.open(image_path)
+
+    w, h = img.size
+
+    px = int(float(x) * w)
+    py = int(float(y) * h)
+
+    draw = ImageDraw.Draw(img)
+
+    draw.ellipse(
+        (
+            px - radius,
+            py - radius,
+            px + radius,
+            py + radius
+        ),
+        outline=color,
+        width=width
+    )
+
+    return img
 
 # --------------------------------------------------
 # SESSION STATE
@@ -270,13 +298,26 @@ if pd.notna(card["recurs_pregunta"]):
     
     if image_path.exists():
 
+        image_to_show = Image.open(image_path)
+    
+        if (
+            card["tipus_pregunta"]
+            == "identificar_estructura"
+        ):
+    
+            image_to_show = image_with_marker(
+                image_path,
+                card["x"],
+                card["y"]
+            )
+    
         col1, col2, col3 = st.columns([1,2,1])
-
-        with col2:        
+    
+        with col2:
             st.image(
-                str(image_path),
+                image_to_show,
                 use_container_width=True
-        )
+            )
 
     else:
 
@@ -339,17 +380,32 @@ if st.session_state.show_answer:
 
     if pd.notna(card["recurs_resposta"]):
 
-        image_path = Path(
-            "Recursos"
-        ) / str(card["recurs_resposta"])
+        image_path = (
+            Path("Recursos")
+            / str(card["recurs_resposta"])
+        )
+    
+        image_to_show = Image.open(image_path)
+    
+        if (
+            pd.notna(card["x"])
+            and
+            pd.notna(card["y"])
+        ):
+    
+            image_to_show = image_with_marker(
+                image_path,
+                card["x"],
+                card["y"]
+            )
     
         col1, col2, col3 = st.columns([1,2,1])
-
-        with col2:        
+    
+        with col2:
             st.image(
-                str(image_path),
+                image_to_show,
                 use_container_width=True
-        )
+            )
 
     hints_used = (
         int(st.session_state.show_pista1)
