@@ -280,9 +280,9 @@ card = st.session_state.current_card
 # TARGETA
 # --------------------------------------------------
 
-st.subheader(card["estructura"])
+# st.subheader(card["estructura"])
 
-st.caption(
+st.subheader(
     f"{card['categoria']} · "
     f"{card['regio']} · "
     f"{card['dificultat']}"
