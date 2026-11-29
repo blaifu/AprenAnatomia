@@ -284,8 +284,8 @@ card = st.session_state.current_card
 
 st.subheader(
     f"{card['categoria']} · "
-    f"{card['regio']} · "
-    f"{card['dificultat']}"
+    # f"{card['regio']} · "
+    f"{Dificultat: card['dificultat']}"
 )
 
 from pathlib import Path
