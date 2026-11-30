@@ -40,6 +40,9 @@ df_filtrat = df[
     df["categoria"] == categoria
 ]
 
+#Només si vull introduir els nous, no per corregir
+df_filtrat = df_filtrat[df['x'].isna()]
+
 estructura = st.selectbox(
     "Estructura",
     sorted(df_filtrat["estructura"].dropna().unique())
