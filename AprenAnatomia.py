@@ -387,7 +387,7 @@ if st.session_state.show_answer:
 
     st.success(card["resposta_text"])
 
-    if pd.notna(card["recurs_resposta"]):
+    if pd.notna(card["recurs_resposta"]) and card["tipus_pregunta"]!="identificar_estructura":
 
         image_path = (
             Path("Recursos")
