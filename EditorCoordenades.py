@@ -41,7 +41,7 @@ df_filtrat = df[
 ]
 
 #Només si vull introduir els nous, no per corregir
-df_filtrat = df_filtrat[df['x'].isna()]
+# df_filtrat = df_filtrat[df['x'].isna()]
 
 estructura = st.selectbox(
     "Estructura",
