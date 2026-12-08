@@ -419,17 +419,7 @@ if pd.notna(card["recurs_pregunta"]):
                 scrolling=True
             )
         
-            if st.button(
-                "Mostrar resposta",
-                key=f"mostrar_{card['id']}"
-            ):
-        
-                st.subheader("✅ Solució")
-        
-                st.image(
-                    card["recurs_resposta"],
-                    use_container_width=True
-                )
+           
             
         else:
 
