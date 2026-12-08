@@ -106,7 +106,7 @@ defaults = {
     "player1_total": 0,
     "player2_total": 0,
     "ronda": 1,
-    "max_rondes": 8,
+    "max_rondes": 5,
     "player1_rondes": 0,
     "player2_rondes": 0,
 }
@@ -153,7 +153,7 @@ if not st.session_state.game_started:
     mode_joc = st.selectbox(
     "Mode de joc",
     [
-        "Puntuació (8 rondes)",
+        "Puntuació (5 rondes)",
         "Supervivència"
     ]
 )
@@ -222,9 +222,9 @@ filtered_df = df[
 # --------------------------------------------------
 
 st.subheader(f'Mode de joc: {st.session_state.mode_joc}')
-if st.session_state.mode_joc == "Puntuació (8 rondes)":
+if st.session_state.mode_joc == "Puntuació (5 rondes)":
     st.info(
-        f"🎯 Ronda {st.session_state.ronda}/{st.session_state.max_rondes}"
+        f"🎯 Ronda {st.session_state.player2_rondes}/{st.session_state.max_rondes}"
     )
 col1, col2 = st.columns(2)
 
@@ -286,9 +286,11 @@ st.info(
 #JOC PER RONDES
 #--------------------------------
 if (
-    st.session_state.mode_joc == "Puntuació (8 rondes)"
+    st.session_state.mode_joc == "Puntuació (5 rondes)"
     and
-    st.session_state.player2_rondes > st.session_state.max_rondes
+    st.session_state.player1_rondes >= st.session_state.max_rondes
+    and
+    st.session_state.player2_rondes >= st.session_state.max_rondes
 ):
 
     st.subheader("🏆 Final de la partida")
@@ -657,7 +659,7 @@ if st.session_state.show_answer:
 
             if player == 1:
                 st.session_state.player1_total += 1
-                st.sessions_state.player1_rondes += 1
+                st.session_state.player1_rondes += 1
             else:
                 st.session_state.player2_total += 1
                 st.session_state.player2_rondes += 1
