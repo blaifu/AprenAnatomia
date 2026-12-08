@@ -160,6 +160,7 @@ if not st.session_state.game_started:
         st.session_state.player2_name = player2
 
         st.session_state.game_started = True
+        st.session_state.mode_joc = mode_joc
 
         st.rerun()
 
@@ -216,7 +217,7 @@ filtered_df = df[
 # ESTADÍSTIQUES
 # --------------------------------------------------
 
-st.subheader(mode_joc)
+st.subheader(st.session_state.mode_joc)
 col1, col2 = st.columns(2)
 
 with col1:
