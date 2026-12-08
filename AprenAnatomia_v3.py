@@ -233,7 +233,7 @@ with col1:
     st.metric(
         st.session_state.player1_name,
         st.session_state.player1_score,
-        st.session_satate.player1_rondes
+        st.session_state.player1_rondes
     )
 
     accuracy = 0
@@ -253,7 +253,7 @@ with col2:
     st.metric(
         st.session_state.player2_name,
         st.session_state.player2_score,
-        st.session_satate.player2_rondes
+        st.session_state.player2_rondes
     )
 
     accuracy = 0
@@ -281,6 +281,46 @@ player_name = (
 st.info(
     f"🎯 Torn de: {player_name}"
 )
+
+#--------------------------------
+#JOC PER RONDES
+#--------------------------------
+if (
+    st.session_state.mode_joc == "Puntuació (8 rondes)"
+    and
+    st.session_state.player2_rondes > st.session_state.max_rondes
+):
+
+    st.subheader("🏆 Final de la partida")
+
+    p1 = st.session_state.player1_score
+    p2 = st.session_state.player2_score
+
+    st.write(
+        f"{st.session_state.player1_name}: {p1} punts"
+    )
+
+    st.write(
+        f"{st.session_state.player2_name}: {p2} punts"
+    )
+
+    if p1 > p2:
+
+        st.success(
+            f"Guanyador: {st.session_state.player1_name}"
+        )
+
+    elif p2 > p1:
+
+        st.success(
+            f"Guanyador: {st.session_state.player2_name}"
+        )
+
+    else:
+
+        st.info("Empat")
+
+    st.stop()
 
 # --------------------------------------------------
 # NOVA TARGETA
@@ -585,12 +625,14 @@ if st.session_state.show_answer:
                 st.session_state.player1_score += points
                 st.session_state.player1_correct += 1
                 st.session_state.player1_total += 1
+                st.session_state.player1_rondes += 1
 
             else:
 
                 st.session_state.player2_score += points
                 st.session_state.player2_correct += 1
                 st.session_state.player2_total += 1
+                st.session_state.player2_rondes +=1
 
             st.session_state.used_cards.append(
                 card["id"]
@@ -615,8 +657,10 @@ if st.session_state.show_answer:
 
             if player == 1:
                 st.session_state.player1_total += 1
+                st.sessions_state.player1_rondes += 1
             else:
                 st.session_state.player2_total += 1
+                st.session_state.player2_rondes += 1
 
             st.session_state.used_cards.append(
                 card["id"]
