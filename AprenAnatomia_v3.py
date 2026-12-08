@@ -217,7 +217,7 @@ filtered_df = df[
 # ESTADÍSTIQUES
 # --------------------------------------------------
 
-st.subheader(st.session_state.mode_joc)
+st.subheader(f'Mode de joc: {st.session_state.mode_joc}')
 col1, col2 = st.columns(2)
 
 with col1:
