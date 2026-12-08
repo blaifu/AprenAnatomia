@@ -4,7 +4,8 @@ import random
 import re
 from PIL import Image, ImageDraw
 from pathlib import Path
-from streamlit_drawable_canvas import st_canvas
+import streamlit.components.v1 as components
+import base64
 
 st.set_page_config(
     page_title="AprenAnatomia",
@@ -80,6 +81,11 @@ def image_with_marker(image_path, x, y,
     )
 
     return img
+
+def image_to_base64(image_path):
+    with open(image_path, "rb") as f:
+        return base64.b64encode(f.read()).decode()
+
 
 # --------------------------------------------------
 # SESSION STATE
@@ -315,33 +321,116 @@ if pd.notna(card["recurs_pregunta"]):
                         use_container_width=True
                     )
         elif card["tipus_pregunta"] == "dibuixar":
+
             st.subheader("✏️ Dibuixa l'estructura")
-
-            # Carrega la imatge de la pregunta
-            img_pregunta = Image.open(image_path)
         
-            st.markdown(
-                "Dibuixa l'estructura anatòmica directament sobre la imatge utilitzant el ratolí."
+            img_b64 = image_to_base64(card["recurs_pregunta"])
+        
+            html_code = f"""
+            <div style="text-align:center;">
+                <canvas id="canvas"></canvas>
+                <br>
+                <button onclick="clearCanvas()">Esborrar dibuix</button>
+            </div>
+        
+            <script>
+        
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+        
+            let drawing = false;
+        
+            const img = new Image();
+        
+            img.onload = function() {{
+        
+                const maxWidth = 900;
+        
+                let scale = 1;
+        
+                if (img.width > maxWidth) {{
+                    scale = maxWidth / img.width;
+                }}
+        
+                canvas.width = img.width * scale;
+                canvas.height = img.height * scale;
+        
+                ctx.drawImage(
+                    img,
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+            }}
+        
+            img.src = "data:image/png;base64,{img_b64}";
+        
+            canvas.addEventListener('mousedown', function(e) {{
+                drawing = true;
+                ctx.beginPath();
+                ctx.moveTo(e.offsetX, e.offsetY);
+            }});
+        
+            canvas.addEventListener('mousemove', function(e) {{
+        
+                if (!drawing) return;
+        
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = 'red';
+                ctx.lineCap = 'round';
+        
+                ctx.lineTo(e.offsetX, e.offsetY);
+                ctx.stroke();
+            }});
+        
+            canvas.addEventListener('mouseup', function() {{
+                drawing = false;
+            }});
+        
+            canvas.addEventListener('mouseleave', function() {{
+                drawing = false;
+            }});
+        
+            function clearCanvas() {{
+        
+                ctx.clearRect(
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+        
+                ctx.drawImage(
+                    img,
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+            }}
+        
+            </script>
+            """
+        
+            components.html(
+                html_code,
+                height=700,
+                scrolling=True
             )
         
-            canvas_result = st_canvas(
-                fill_color="rgba(255, 0, 0, 0.0)",
-                stroke_width=4,
-                stroke_color="#ff0000",
-                background_image=img_pregunta,
-                drawing_mode="freedraw",
-                update_streamlit=True,
-                height=img_pregunta.height,
-                width=img_pregunta.width,
-                key=f"drawing_{card['id']}"
-            )
-            esborrar = st.button(
-            "Esborrar dibuix",
-            key=f"esborrar_dibuix_{card['id']}"
-            )
-
-            if esborrar:
-                st.rerun()
+            if st.button(
+                "Mostrar resposta",
+                key=f"mostrar_{card['id']}"
+            ):
+        
+                st.subheader("✅ Solució")
+        
+                st.image(
+                    card["recurs_resposta"],
+                    use_container_width=True
+                )
+            
         else:
 
             image_to_show = Image.open(image_path)
