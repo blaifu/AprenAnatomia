@@ -318,7 +318,7 @@ if pd.notna(card["recurs_pregunta"]):
             st.subheader("✏️ Dibuixa l'estructura")
 
             # Carrega la imatge de la pregunta
-            img_pregunta = Image.open(card["recurs_pregunta"])
+            img_pregunta = Image.open(image_path)
         
             st.markdown(
                 "Dibuixa l'estructura anatòmica directament sobre la imatge utilitzant el ratolí."
