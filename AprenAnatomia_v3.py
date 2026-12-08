@@ -154,7 +154,7 @@ if not st.session_state.game_started:
     "Mode de joc",
     [
         "Puntuació (5 rondes)",
-        "Supervivència"
+        "Pràctica infinita"
     ]
 )
 
