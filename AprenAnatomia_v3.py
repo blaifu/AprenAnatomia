@@ -146,7 +146,13 @@ if not st.session_state.game_started:
     )
     
     st.subheader("Modalitat de joc")
-    game_mode = 
+    mode_joc = st.selectbox(
+    "Mode de joc",
+    [
+        "Puntuació (8 rondes)",
+        "Supervivència"
+    ]
+)
 
     if st.button("▶ Iniciar partida"):
 
@@ -172,10 +178,10 @@ df = load_data()
 
 st.sidebar.header("Filtres")
 
-categories = st.selectbox(
-    "Modalitat de joc",
-    sorted(['Partida per rondes', 'Partida de supervivencia']
-    default='Partida per rondes'
+categories = st.sidebar.multiselect(
+    "Categoria",
+    sorted(df["categoria"].dropna().unique()),
+    default=sorted(df["categoria"].dropna().unique())
 )
 
 regions = st.sidebar.multiselect(
