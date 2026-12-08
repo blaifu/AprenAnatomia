@@ -324,7 +324,7 @@ if pd.notna(card["recurs_pregunta"]):
 
             st.subheader("✏️ Dibuixa l'estructura")
         
-            img_b64 = image_to_base64(card["recurs_pregunta"])
+            img_b64 = image_to_base64(image_path)
         
             html_code = f"""
             <div style="text-align:center;">
