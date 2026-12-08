@@ -175,6 +175,12 @@ regions = st.sidebar.multiselect(
     default=sorted(df["regio"].dropna().unique())
 )
 
+categories = st.sidebar.multiselect(
+    "Tipus pregunta",
+    sorted(df["tipus_pregunta"].dropna().unique()),
+    default=sorted(df["tipus_pregunta"].dropna().unique())
+)
+
 dificultats = st.sidebar.multiselect(
     "Dificultat",
     sorted(df["dificultat"].dropna().unique()),
