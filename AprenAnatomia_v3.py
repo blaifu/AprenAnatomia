@@ -105,6 +105,10 @@ defaults = {
     "player2_correct": 0,
     "player1_total": 0,
     "player2_total": 0,
+    "ronda": 1,
+    "max_rondes": 8,
+    "player1_rondes": 0,
+    "player2_rondes": 0,
 }
 
 for key, value in defaults.items():
@@ -218,13 +222,18 @@ filtered_df = df[
 # --------------------------------------------------
 
 st.subheader(f'Mode de joc: {st.session_state.mode_joc}')
+if st.session_state.mode_joc == "Puntuació (8 rondes)":
+    st.info(
+        f"🎯 Ronda {st.session_state.ronda}/{st.session_state.max_rondes}"
+    )
 col1, col2 = st.columns(2)
 
 with col1:
 
     st.metric(
         st.session_state.player1_name,
-        st.session_state.player1_score
+        st.session_state.player1_score,
+        st.session_satate.player1_rondes
     )
 
     accuracy = 0
@@ -243,7 +252,8 @@ with col2:
 
     st.metric(
         st.session_state.player2_name,
-        st.session_state.player2_score
+        st.session_state.player2_score,
+        st.session_satate.player2_rondes
     )
 
     accuracy = 0
